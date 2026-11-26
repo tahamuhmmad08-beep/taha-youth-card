@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taha Youth Card</title>
+<meta name="theme-color" content="#0b5d46">
+<meta name="description" content="Taha Youth Card: scholarships, loans, training, jobs and sports for young people (demo app).">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Taha Youth Card">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--g:#0b5d46;--g2:#13a57c;--am:#f5a524;--ink:#12251f;--mut:#5f7169;--bg:#eef4f1;--line:#dbe6e0;--err:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+@supports(height:100dvh){html,body{height:100dvh}}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:radial-gradient(800px 500px at 0 0,rgba(19,165,124,.35),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(245,165,36,.28),transparent 60%),#0a3d30;display:flex;justify-content:center}
+#app{width:100%;max-width:440px;height:100%;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:520px){body{align-items:center}#app{height:min(900px,96vh);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
+h2,h3,h4{margin:0}h3{margin:18px 0 8px;font-size:1.05rem}
+.mut{color:var(--mut);font-size:.9rem;margin:4px 0}
+.pad{padding:16px 16px 24px}
+#sp{position:absolute;inset:0;z-index:20;background:linear-gradient(160deg,#0b5d46,#13a57c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .4s}
+#sp svg{width:84px;height:84px}#sp h1{margin:6px 0 0;font-size:1.7rem}#sp p{margin:0;opacity:.85}
+#sp i{display:block;width:140px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin-top:18px;overflow:hidden}
+#sp i:after{content:"";display:block;height:100%;background:var(--am);animation:ld 1.3s ease forwards}
+@keyframes ld{from{width:0}to{width:100%}}
+#top{background:linear-gradient(135deg,var(--g),#0a7a5c);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;display:flex;align-items:center;gap:10px}
+#top svg{width:34px;height:34px}#top b{flex:1;font-size:1.1rem}
+.av{width:34px;height:34px;border-radius:50%;background:var(--am);color:#3a2300;font-weight:700;display:grid;place-items:center}
+#view{flex:1;overflow:auto}
+#tabs{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabs button{flex:1;border:0;background:none;padding:8px 0 6px;color:var(--mut);font:inherit;font-size:.72rem;cursor:pointer}
+#tabs button.on{color:var(--g);font-weight:700}
+#tabs svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ycard{border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#0b5d46,#13a57c 60%,#f5a524);box-shadow:0 14px 30px rgba(11,93,70,.35);position:relative;overflow:hidden}
+.ycard:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.14)}
+.ycard .r1{display:flex;align-items:center;gap:8px;font-weight:700}.ycard svg{width:28px;height:28px}
+.chipc{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#ffe29a,#f5a524);margin:16px 0 10px}
+.ycard .no{font-size:1.3rem;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.ycard .row{display:flex;justify-content:space-between;margin-top:10px;font-size:.78rem;opacity:.95;position:relative;z-index:1}.ycard .row b{display:block;font-size:.95rem}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qa button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 4px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink)}.qa span{display:block;font-size:1.5rem}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.box h4{margin:0 0 4px}.tag{display:inline-block;background:#e5f6ef;color:var(--g);border-radius:10px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;width:100%;cursor:pointer}
+.btn.sm{width:auto;padding:8px 16px;font-size:.85rem}.btn:disabled{background:#b6c7c0}
+.btn.am{background:var(--am);color:#3a2300}.btn.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}
+.seg{display:flex;gap:6px;overflow:auto;margin-bottom:12px}
+.seg button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.seg .on{background:var(--g);color:#fff;border-color:var(--g)}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g2);border-color:var(--g2)}
+.auth{padding:26px 22px 30px}.brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;color:var(--g);margin-bottom:18px}.brand svg{width:40px;height:40px}
+.msg{color:var(--err);font-size:.85rem;min-height:1.2em;margin:8px 0}
+.note{font-size:.76rem;color:var(--mut);margin-top:18px;line-height:1.4}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink)}.ck input{width:auto;margin-top:3px}
+.rw{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}.rw span{color:var(--mut)}.rw b{text-align:right}
+.st{background:#fff3d6;color:#8a5a00;border-radius:10px;padding:2px 10px;font-size:.76rem;font-weight:700}
+#sh{position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#sh.on{display:flex}
+.sc{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:14px 18px 24px;max-height:85%;overflow:auto}
+.grip{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+#ts{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#12251f;color:#fff;padding:9px 16px;border-radius:20px;font-size:.85rem;opacity:0;transition:.25s;pointer-events:none;z-index:30;white-space:nowrap}#ts.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#sp i:after{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sp"><svg id="spl" viewBox="0 0 40 40"></svg><h1>Taha Youth Card</h1><p>Opportunities for every young mind</p><i></i></div>
+  <header id="top"><span id="tl"></span><b id="tt">Taha Youth Card</b><span class="av" id="av"></span></header>
+  <main id="view"></main>
+  <nav id="tabs">
+    <button data-r="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</button>
+    <button data-r="svc" onclick="go('svc')"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Services</button>
+    <button data-r="apps" onclick="go('apps')"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Applications</button>
+    <button data-r="me" onclick="go('me')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</button>
+  </nav>
+  <div id="sh" onclick="if(event.target==this)closeSh()"></div>
+  <div id="ts"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mem={};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return mem[k]??d}};
+const sv=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let U=ld("tyc_u",null),A=ld("tyc_a",[]),Wl=ld("tyc_w",{b:0,t:[]}),S=ld("tyc_s",false),R="home",cat="sch",AUTH="login";
+const LG='<rect width="40" height="40" rx="11" fill="#f5a524"/><path d="M20 7l3.7 8.6 9.3.9-7 6.1 2.1 9.1L20 26.7l-8.1 5 2.1-9.1-7-6.1 9.3-.9z" fill="#0b5d46"/>';
+const LOGO='<svg viewBox="0 0 40 40">'+LG+'</svg>';
+$("#spl").innerHTML=LG;$("#tl").innerHTML=LOGO;
+setTimeout(()=>{$("#sp").style.opacity=0;setTimeout(()=>$("#sp").style.display="none",400)},1400);
+
+const CATS=[["sch","Scholarships","🎓"],["loan","Loans","💰"],["trn","Training","🛠️"],["job","Jobs","💼"],["spt","Sports","⚽"]];
+const DATA={
+sch:[["Merit Scholarship (Undergraduate)","Tuition support for high-scoring students at recognized universities","Open to Intermediate graduates"],
+["Higher Studies in Pakistan (MS / PhD)","Support for postgraduate study at HEC-recognized institutions","Open to Bachelor degree holders"],
+["Study Abroad Scholarship","Funding support for admission at approved universities abroad","Strong academic record needed"],
+["Need-based Education Support","Fee support for students facing financial hardship","Open to all districts"]],
+loan:[["Small Business Loan","Start or grow a small business with flexible repayment","Up to Rs 500,000",500000],
+["Education Loan","Fees and study expenses for approved programs","Up to Rs 300,000",300000],
+["Freelancer Equipment Loan","Laptop, internet and tools for freelancers","Up to Rs 150,000",150000],
+["Agriculture Starter Loan","Seeds, tools and small farming setups","Up to Rs 250,000",250000]],
+trn:[["Digital Marketing","Social media, ads and content skills, with certificate","3 months"],
+["Web Development","HTML, CSS, JavaScript and real projects","4 months"],
+["IT and AI Basics","Computer skills, office tools and AI basics","2 months"],
+["Electrician and Solar Installation","Hands-on technical training for local jobs","3 months"],
+["Graphic Design","Design tools, branding and freelance basics","3 months"]],
+job:[["Internship, Provincial Departments","Paid internship for fresh graduates","6 months"],
+["Data Entry Operator","Contract position with computer skills test","Contract"],
+["Teaching Assistant","Support teachers in public schools","Part time"],
+["Junior Engineer Trainee","For diploma and engineering graduates","12 months"]],
+spt:[["Cricket Trials","District level selection trials","Open to ages 15 to 29"],
+["Football Academy","Coaching and tournaments","Open to ages 15 to 29"],
+["Athletics Training Camp","Track and field coaching","Open to ages 15 to 29"],
+["Gym and Fitness Pass","Access to partner fitness facilities","Monthly pass"]]};
+const DIST="Karachi Central|Karachi East|Karachi South|Karachi West|Korangi|Malir|Keamari|Hyderabad|Jamshoro|Dadu|Matiari|Tando Allahyar|Tando Muhammad Khan|Badin|Thatta|Sujawal|Sukkur|Khairpur|Ghotki|Shikarpur|Larkana|Kamber Shahdadkot|Jacobabad|Kashmore|Shaheed Benazirabad|Sanghar|Naushahro Feroze|Mirpurkhas|Umerkot|Tharparkar".split("|");
+const age=d=>{const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m==0&&n.getDate()<b.getDate()))a--;return a};
+const DEMO='<p class="note">Demo app. This is not an official government app and is not affiliated with any government department. Your details stay on this device only.</p>';
+
+/* ---------- auth ---------- */
+const loginV=()=>`<div class="auth"><div class="brand">${LOGO}Taha Youth Card</div><h2>Welcome back</h2><p class="mut">Log in with your CNIC to open your youth card.</p>
+<label>CNIC number</label><input id="l_c" class="cn" inputmode="numeric" placeholder="42101-1234567-1" maxlength="15">
+<label>Password</label><input id="l_p" type="password"><div class="msg" id="msg"></div>
+<button class="btn" onclick="login()">Log in</button>
+<p class="mut" style="text-align:center;margin-top:16px">New here? <a href="#" onclick="AUTH='reg';render();return false">Create an account</a></p>${DEMO}</div>`;
+const regV=()=>`<div class="auth"><div class="brand">${LOGO}Taha Youth Card</div><h2>Create your account</h2><p class="mut">For young people aged 15 to 29 with a Sindh domicile.</p>
+<label>Full name</label><input id="r_n" autocomplete="name"><label>Father name</label><input id="r_f">
+<label>CNIC or B-Form number</label><input id="r_c" class="cn" inputmode="numeric" placeholder="42101-1234567-1" maxlength="15">
+<label>Date of birth</label><input id="r_d" type="date" max="${new Date().toISOString().slice(0,10)}">
+<label>Mobile number</label><input id="r_m" type="tel" placeholder="0300-1234567">
+<label>District</label><select id="r_ds"><option value="">Select district</option>${DIST.map(d=>`<option>${d}</option>`).join("")}</select>
+<label>Education</label><select id="r_ed"><option value="">Select</option><option>Matric</option><option>Intermediate</option><option>Bachelor</option><option>Master or above</option><option>Other</option></select>
+<label>Password (6 or more characters)</label><input id="r_p" type="password">
+<label class="ck" style="margin-top:14px"><input type="checkbox" id="r_dom"> I hold a Sindh domicile and my details are correct.</label>
+<div class="msg" id="msg"></div><button class="btn" onclick="reg()">Register</button>
+<p class="mut" style="text-align:center;margin-top:16px">${U?'Already registered? <a href="#" onclick="AUTH=\'login\';render();return false">Log in</a>':''}</p>${DEMO}</div>`;
+const err=t=>{$("#msg").textContent=t};
+function reg(){const g=i=>$("#"+i).value.trim();
+ const v={n:g("r_n"),f:g("r_f"),c:g("r_c"),d:g("r_d"),m:g("r_m"),ds:g("r_ds"),ed:g("r_ed"),p:$("#r_p").value};
+ if(!v.n||!v.f||!v.d||!v.ds||!v.ed)return err("Please fill in all fields.");
+ if(!/^\d{5}-\d{7}-\d$/.test(v.c))return err("Enter CNIC like 42101-1234567-1");
+ if(!/^03\d{2}-?\d{7}$/.test(v.m))return err("Enter a valid mobile number, like 0300-1234567");
+ if(v.p.length<6)return err("Password must be at least 6 characters.");
+ if(!$("#r_dom").checked)return err("A Sindh domicile is required for the youth card.");
+ const a=age(v.d);if(isNaN(a)||a<15||a>29)return err("Your age is "+a+". The youth card is for ages 15 to 29.");
+ if(U&&!confirm("This replaces the account saved on this device. Continue?"))return;
+ const r=()=>String(Math.floor(1000+Math.random()*9000)),y=new Date().getFullYear()+5;
+ U={...v,no:"TYC "+r()+" "+r(),vt:"12/"+String(y).slice(2),since:new Date().toLocaleDateString("en-GB")};
+ A=[];Wl={b:0,t:[]};S=true;sv("tyc_u",U);sv("tyc_a",A);sv("tyc_w",Wl);sv("tyc_s",true);R="home";render()}
+function login(){const c=$("#l_c").value.trim(),p=$("#l_p").value;
+ if(!U||c!=U.c||p!=U.p)return err("CNIC or password is incorrect.");S=true;sv("tyc_s",true);R="home";render()}
+function out(){S=false;sv("tyc_s",false);AUTH="login";render()}
+
+/* ---------- main views ---------- */
+const card=()=>`<div class="ycard"><div class="r1">${LOGO}Taha Youth Card</div><div class="chipc"></div><div class="no">${U.no}</div>
+<div class="row"><div>Card holder<b>${esc(U.n)}</b></div><div>Valid thru<b>${U.vt}</b></div></div>
+<div class="row"><div>District<b>${esc(U.ds)}</b></div><div>Age group<b>15 to 29</b></div></div></div>`;
+const homeV=()=>`<div class="pad"><p class="mut" style="margin:0">Assalam o Alaikum,</p><h2 style="margin-bottom:14px">${esc(U.n.split(" ")[0])}</h2>${card()}
+<h3>Services</h3><div class="qa">${CATS.map(c=>`<button onclick="cat='${c[0]}';go('svc')"><span>${c[2]}</span>${c[1]}</button>`).join("")}<button onclick="go('wal')"><span>👛</span>Wallet</button></div>
+<h3>Announcements</h3>
+<div class="box"><h4>Registration is open</h4><p class="mut">Young people aged 15 to 29 with a Sindh domicile can register online.</p></div>
+<div class="box"><h4>New skills courses added</h4><p class="mut">Digital marketing, web development and solar installation now open for applications.</p></div>
+<p class="note">Sample announcements and opportunities, shown for demonstration.</p></div>`;
+const itm=(c,i,x)=>{const dn=A.some(a=>a.c==c&&a.i==i);return `<div class="box"><h4>${x[0]}</h4><p class="mut">${x[1]}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="tag">${x[2]}</span><button class="btn sm" ${dn?"disabled":""} onclick="ap('${c}',${i})">${dn?"Applied":"Apply"}</button></div></div>`};
+const svcV=()=>`<div class="pad"><div class="seg">${CATS.map(c=>`<button class="${c[0]==cat?"on":""}" onclick="cat='${c[0]}';render()">${c[2]} ${c[1]}</button>`).join("")}</div>${DATA[cat].map((x,i)=>itm(cat,i,x)).join("")}</div>`;
+const appV=()=>`<div class="pad">${A.length?A.slice().reverse().map(a=>`<div class="box"><div style="display:flex;justify-content:space-between;gap:8px"><h4>${a.t}</h4><span class="st">Under review</span></div><p class="mut">${CATS.find(c=>c[0]==a.c)[1]}${a.amt?", Rs "+a.amt.toLocaleString():""}</p><p class="mut">Ref ${a.ref}, ${new Date(a.d).toLocaleDateString("en-GB")}</p></div>`).join(""):'<p class="mut" style="text-align:center;margin-top:60px">You have not applied for anything yet.<br>Open Services to get started.</p>'}</div>`;
+const walV=()=>`<div class="pad"><div class="ycard"><div class="r1">${LOGO}Wallet balance</div><div class="no" style="margin:16px 0">Rs ${Wl.b.toLocaleString()}</div><button class="btn am sm" onclick="addm()" style="position:relative;z-index:1">Add money (demo)</button></div>
+<h3>Transactions</h3>${Wl.t.length?Wl.t.slice().reverse().map(t=>`<div class="rw"><span>${t[0]}</span><b>+ Rs ${t[1].toLocaleString()}</b></div>`).join(""):'<p class="mut">No transactions yet.</p>'}
+<button class="btn ghost" style="margin-top:16px" onclick="go('home')">Back</button></div>`;
+const meV=()=>{const rows=[["Name",U.n],["Father name",U.f],["CNIC",U.c],["Age",age(U.d)+" years"],["Mobile",U.m],["District",U.ds],["Education",U.ed],["Card number",U.no],["Member since",U.since]];
+ return `<div class="pad">${card()}<h3>My details</h3>${rows.map(r=>`<div class="rw"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("")}
+<button class="btn" style="margin-top:18px" onclick="out()">Log out</button>
+<button class="btn ghost" style="margin-top:10px" onclick="if(confirm('Delete all data saved on this device?')){localStorage.clear();U=null;A=[];Wl={b:0,t:[]};S=false;AUTH='reg';render()}">Delete my data</button>${DEMO}</div>`};
+
+/* ---------- actions ---------- */
+function sheet(h){$("#sh").innerHTML='<div class="sc"><div class="grip"></div>'+h+'</div>';$("#sh").classList.add("on")}
+function closeSh(){$("#sh").classList.remove("on")}
+function toast(t){const e=$("#ts");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+function ap(c,i){const x=DATA[c][i];
+ if(c=="loan")return sheet(`<h3 style="margin-top:0">${x[0]}</h3><p class="mut">${x[2]}</p><label>Amount (Rs)</label><input id="am" type="number" inputmode="numeric" placeholder="e.g. 100000"><label>Purpose</label><textarea id="pu" rows="3"></textarea><div class="msg" id="sm"></div><button class="btn" onclick="sub('loan',${i})">Submit application</button>`);
+ sheet(`<h3 style="margin-top:0">${x[0]}</h3><p class="mut">${x[1]}</p><p class="mut">Applying as <b>${esc(U.n)}</b>, ${esc(U.ds)}</p><button class="btn" style="margin-top:12px" onclick="sub('${c}',${i})">Confirm application</button>`)}
+function sub(c,i){const x=DATA[c][i];let amt=null;
+ if(c=="loan"){amt=parseInt($("#am").value,10);
+  if(!(amt>=10000&&amt<=x[3])){$("#sm").textContent="Enter an amount from Rs 10,000 to Rs "+x[3].toLocaleString()+".";return}
+  if(!$("#pu").value.trim()){$("#sm").textContent="Please write the purpose of the loan.";return}}
+ A.push({c,i,t:x[0],d:Date.now(),ref:"TYC-"+c.toUpperCase()+"-"+Math.floor(10000+Math.random()*90000),amt});sv("tyc_a",A);closeSh();toast("Application submitted");render()}
+function addm(){const v=parseInt(prompt("Amount to add (Rs, demo money)"),10);
+ if(v>0&&v<=100000){Wl.b+=v;Wl.t.push([new Date().toLocaleDateString("en-GB"),v]);sv("tyc_w",Wl);render()}}
+function go(r){R=r;render()}
+function render(){const auth=!(U&&S);
+ $("#top").style.display=$("#tabs").style.display=auth?"none":"";
+ if(auth){$("#view").innerHTML=(!U||AUTH=="reg")?regV():loginV();return}
+ $("#tt").textContent={home:"Taha Youth Card",svc:"Services",apps:"My Applications",me:"Profile",wal:"Wallet"}[R];
+ $("#av").textContent=U.n[0].toUpperCase();
+ $("#view").innerHTML={home:homeV,svc:svcV,apps:appV,me:meV,wal:walV}[R]();$("#view").scrollTop=0;
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.r==(R=="wal"?"home":R)))}
+document.addEventListener("input",e=>{const t=e.target;if(t.classList.contains("cn")){const d=t.value.replace(/\D/g,"").slice(0,13);
+ t.value=d.length>12?d.replace(/(\d{5})(\d{7})(\d)/,"$1-$2-$3"):d.length>5?d.replace(/(\d{5})(\d+)/,"$1-$2"):d}});
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
